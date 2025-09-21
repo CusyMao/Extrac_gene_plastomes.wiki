@@ -96,6 +96,19 @@ kat plot density -x 80 -t name kat_gcp.mx -o $reads*_paired
 |-------|------------|------|-------------|--------|------------|--------------|-------------|
 | 1     | 3.52       | 10.58| 17.65       | 3.53   | 186,613,536| 1,651,673,558| Main peak   |
 ---
+## Summay of Opuntia ficus-indica
+
+### GC Distribution Overview
+
+- **Mean GC content**: `37.45%`
+---
+
+### Peak Statistics Table
+
+| Index | Left Bound | Mean | Right Bound | StdDev | Max        | Volume       | Description |
+|-------|------------|------|-------------|--------|------------|--------------|-------------|
+| 1     | 4.00       | 10.17| 16.33       | 3.08   | 218,455,376| 1,687,609,852| Main peak   |
+---
 
 # chloroplast genome assembly
 
