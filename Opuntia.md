@@ -1,1 +1,0 @@
-Welcome to assembly plastomes wiki!
