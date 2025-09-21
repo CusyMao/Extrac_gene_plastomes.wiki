@@ -1,4 +1,4 @@
-## Clean and process data reading
+# Clean and process data reading
 
 ```bash  
 libs_path="path/to/libraries/directories"  
@@ -7,7 +7,7 @@ threads=
 
 trimmomatic PE -threads 4 -phred33 $reads1 $reads2 $reads1_paired $reads1_unpaired.fastq.gz $reads2_paired $reads2_unpaired SLIDINGWINDOW:50:33 MINLEN:151  
 ```
-## Genome profiling
+# Genome profiling
 
 ```bash 
 libs_path="path/to/libraries/directories"  
