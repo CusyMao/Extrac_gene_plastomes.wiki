@@ -43,6 +43,20 @@ kat plot density -x 80 -t name kat_gcp.mx -o $reads*_paired
 - **Homozygous peak index**: `1`
 - **Estimated genome size**: **1,393.57 Mbp**
 ---
+
+### GC distribution statistics
+
+- **Mean GC content**: `39.80%`
+---
+
+### GC Peak Statistics Table
+
+| Index | Left Bound | Mean | Right Bound | StdDev | Max        | Volume       | Description |
+|-------|------------|------|-------------|--------|------------|--------------|-------------|
+| 1     | 3.65       | 10.67| 17.69       | 3.51   | 563,859,565| 4,959,208,522| Main peak   |
+---
+
+
 ## Summay of Opuntia pubescens
 
 ### K-mer frequency spectra statistics
@@ -82,6 +96,7 @@ kat plot density -x 80 -t name kat_gcp.mx -o $reads*_paired
 |-------|------------|------|-------------|--------|------------|--------------|-------------|
 | 1     | 3.52       | 10.58| 17.65       | 3.53   | 186,613,536| 1,651,673,558| Main peak   |
 ---
+
 # chloroplast genome assembly
 
 ```bash 
