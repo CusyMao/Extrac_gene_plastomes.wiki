@@ -61,7 +61,6 @@ Figura_B <- correlation(
   xlab = expression(italic("Opuntia ficus-indica")),
   ylab = expression(italic("Opuntia pubescens"))
 )
-class(Figura_B)
 
 ggsave(
   "/home/ycmao/Documents/Tesis_mao/Resultados_analisi/analisi_codon/resultados/Figura_6_B.png", 
@@ -69,3 +68,15 @@ ggsave(
   width = 8, height = 6, dpi = 700
 )
 ```
+## Pearson's Product-Moment Correlation: RSCU Comparison
+
+### Test Parameters
+
+- **Variables tested**: `correlation_xy$RSCU.x` vs. `correlation_xy$RSCU.y`
+- **Test statistic (t)**: `211.15`
+- **Degrees of freedom (df)**: `62`
+- **p-value**: `< 2.2e-16`
+- **Alternative hypothesis**: true correlation ≠ 0
+
+---
+
