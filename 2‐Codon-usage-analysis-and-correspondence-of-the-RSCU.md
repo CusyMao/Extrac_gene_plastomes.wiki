@@ -50,7 +50,7 @@ histogram_RSCU(get_RSCU_out = ficus_pubescens_rscu, title = "Chloroplast")
 
 Figura_A <- histogram_RSCU(get_RSCU_out = ficus_pubescens_rscu, title = "Chloroplast")
 
-ggsave("/home/ycmao/Documents/Tesis_mao/Resultados_analisi/analisi_codon/resultados/Figura_6_A.png", 
+ggsave("Figura_6_A.png", 
        plot = Figura_A, 
        width = 10, height = 8, dpi = 700)
 
@@ -81,6 +81,13 @@ ggsave(
 - **p-value**: `< 2.2e-16`
 - **Alternative hypothesis**: true correlation ≠ 0
 ---
+
+### RSCU Calculation per CDS from Opuntia FASTA Files
+
+```bash
+python compute_rscu.py -i "dire/*.fasta" -o RSCU_long.csv
+```
+## RSCU heatmap, phylogenetic relationships and correspondence Analysis
 
 ```R
 ################### FIGURE 7 a and b
