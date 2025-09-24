@@ -19,7 +19,8 @@ kat gcp -t 2 -o kat_gcp $reads*_paired
 kat plot density -x 80 -t name kat_gcp.mx -o $reads*_paired
 # Upload histogram to GenomeScope, kmer 21, ploidy 2, coverage limit 10000
 ```
-## Summay of Opuntia basilaris 
+## Summay of _Opuntia basilaris_
+
 ### K-mer frequency spectra statistics
 
 - **K-mer size used**: `k = 27`
@@ -57,7 +58,7 @@ kat plot density -x 80 -t name kat_gcp.mx -o $reads*_paired
 ---
 
 
-## Summay of Opuntia pubescens
+## Summay of _Opuntia pubescens_
 
 ### K-mer frequency spectra statistics
 
@@ -96,7 +97,28 @@ kat plot density -x 80 -t name kat_gcp.mx -o $reads*_paired
 |-------|------------|------|-------------|--------|------------|--------------|-------------|
 | 1     | 3.52       | 10.58| 17.65       | 3.53   | 186,613,536| 1,651,673,558| Main peak   |
 ---
-## Summay of Opuntia ficus-indica
+## Summay of _Opuntia ficus-indica_
+
+### K-mer frequency spectra statistics
+
+- **K-mer size used**: `k = 21`
+- **Number of peaks detected**: `1`
+- **Global minimum**: Frequency = `255×` (21,698 k-mers)
+- **Global maximum**: Frequency = `256×` (21,852 k-mers)
+- **Mean k-mer frequency**: `256×`
+---
+### Peak Statistics Table
+
+| Index | Left Bound | Mean | Right Bound | StdDev  | Max   | Volume   | Description |
+|-------|------------|------|-------------|---------|--------|----------|-------------|
+| 1     | 1.98       | 256  | 510.02      | 127.01  | 8,804  | 2,664,913| 1× coverage |
+---
+### Genome Size Estimation
+
+- **Assumed homozygous peak**: `256×`
+- **Homozygous peak index**: `1`
+- **Estimated genome size**: **2.66 Mbp**
+
 
 ### GC Distribution Overview
 
@@ -117,3 +139,35 @@ get_organelle_from_reads.py -1 reads2_paired -2 reads2_paired -o output_specie -
 # Opuntia pubescens: -k 21,45,65,85,105
 # Opuntia ficus-indica:-s NC_085762.fasta -k 21,45,65,85,105,115,127 -w 75 --overwrite
 ```
+## Visualise coverage and GC levels across a sequence or set of sequences
+
+```bash 
+kat sect -t 2 -o my_coverage my_sequence.fasta reads_*_paired  
+kat plot profile -o OUTPUT my_coverage-counts.cvg
+```
+
+### Per-Contig K-mer coverage and GC Composition in genoma ensanblado
+
+| Contig Name               | Median | Mean       | GC%     | Seq Length | K-mers in Seq | Invalid K-mers | % Invalid | Non-zero K-mers | % Non-zero | % Corrected |
+|---------------------------|--------|------------|---------|-------------|----------------|----------------|-----------|------------------|-------------|--------------|
+| _Opuntia ficus-indica_ | 10568  | 12884.52257| 36.61%  | 152,730     | 152,704        | 0              | 0.00000%  | 152,680          | 99.98428%   | 99.98428%    |
+
+
+| Contig Name         | Median | Mean       | GC%     | Seq Length | K-mers in Seq | Invalid K-mers | % Invalid | Non-zero K-mers | % Non-zero | % Corrected |
+|---------------------|--------|------------|---------|-------------|----------------|----------------|-----------|------------------|-------------|--------------|
+| _Opuntia pubescens_   | 13,882 | 17,276.69  | 36.64%  | 150,927     | 150,901        | 0              | 0.00000%  | 150,901          | 100.00000%  |
+ 100.00000%   |
+---
+### _O. ficus-indica_
+
+<img width="2400" height="975" alt="kat-profile" src="https://github.com/user-attachments/assets/9430a34f-1b39-410a-8d5e-f11929f0b198" />
+
+## _O. pubescens_
+
+<img width="2400" height="975" alt="pubescens_kat-profile" src="https://github.com/user-attachments/assets/db943260-c513-44ac-9594-ae3f64c61fe3" />
+
+
+
+
+
+
