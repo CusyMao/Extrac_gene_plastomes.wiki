@@ -32,7 +32,7 @@ library(ggtree)
 library(stats)
 library(stringr)
 
-############################    FIGURE 6 a y b
+############################    FIGURE 7 A y B
 
 samples_table <- read.csv2("samples_table.csv", sep = ";", stringsAsFactors = FALSE)
 prepare_fasta(samples_table = samples_table, file_out = "datos_RSCU_combinados_2.fasta")
@@ -48,7 +48,9 @@ ficus_pubescens_rscu <- get_RSCU_out %>%
 
 histogram_RSCU(get_RSCU_out = ficus_pubescens_rscu, title = "Chloroplast")
 
-Figura_A <- histogram_RSCU(get_RSCU_out = ficus_pubescens_rscu, title = "Chloroplast")
+# histograma Figure_7A
+
+Figure_7A <- histogram_RSCU(get_RSCU_out = ficus_pubescens_rscu, title = "Chloroplast")
 
 ggsave("Figura_6_A.png", 
        plot = Figura_A, 
@@ -57,7 +59,8 @@ ggsave("Figura_6_A.png",
 # ========================================================
 # Pearson correlation between two species of Opuntia ficus-indica y Opuntia pubecens 
 # ========================================================
-Figura_B <- correlation(
+
+Figure_7B <- correlation(
   get_RSCU_out = ficus_pubescens_rscu,
   Species_x = "PV849967",
   Species_y = "PV849966",
@@ -90,12 +93,14 @@ python compute_rscu.py -i "dire/*.fasta" -o RSCU_long.csv
 ## RSCU heatmap, phylogenetic relationships and correspondence Analysis
 
 ```R
-################### FIGURE 7 a and b
+################### FIGURE 8 A and B
 # ========================================================
 # heatmap for codon usage
 # ========================================================
-Figure_7A <- heatmap_RSCU(get_RSCU_out = get_RSCU_out, select = "heatmap", heatmap_color = "red_blue")
 
+get_RSCU_out$codon <- gsub("t", "u", get_RSCU_out$codon)
+get_RSCU_out$codon <- toupper(get_RSCU_out$codon)
+Figure_8A <- heatmap_RSCU(get_RSCU_out = get_RSCU_out, select = "heatmap", heatmap_color = "red_blue")
 
 # 1) Install and load libraries
 # ========================================================
@@ -202,7 +207,7 @@ df_cod_plot <- df_cod %>%
 # ========================================================
 # 9) Plot codons only
 # ========================================================
-ggplot(df_cod_plot, aes(x = Dim1, y = Dim2, color = Category, label = Codon)) +
+Figure_8B <- ggplot(df_cod_plot, aes(x = Dim1, y = Dim2, color = Category, label = Codon)) +
   geom_hline(yintercept = 0, linetype = "dashed", color = "grey70") +
   geom_vline(xintercept = 0, linetype = "dashed", color = "grey70") +
   geom_point(size = 3) +
